@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMS Rodney — 1927–1948</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+ 
+  :root{
+    --navy: #0B1B2B;
+    --navy-deep: #071119;
+    --grey: #7C8791;
+    --grey-light: #A9B2BA;
+    --brass: #B08D57;
+    --brass-bright: #D4AF6A;
+    --red: #A63A2E;
+    --cream: #EDE6D6;
+    --cream-dim: #cfc7b2;
+  }
+ 
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.6;
+  }
+  ::selection{ background: var(--brass); color: var(--navy-deep); }
+ 
+  a{ color: var(--brass-bright); }
+ 
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--brass-bright);
+  }
+  h1,h2,h3{
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--cream);
+  }
+ 
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+ 
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(7,17,25,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(176,141,87,0.25);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 56px;
+  }
+  nav .brand{
+    font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:0.08em;
+    font-size: 0.95rem; color: var(--cream);
+  }
+  nav .brand span{ color: var(--brass-bright); }
+  nav ul{
+    list-style:none; display:flex; gap: 28px;
+  }
+  nav ul a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--grey-light); text-decoration:none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  nav ul a:hover{ color: var(--brass-bright); border-color: var(--brass-bright); }
+  @media (max-width: 720px){ nav ul{ display:none; } }
+ 
+  /* ---------- HERO ---------- */
+  header.hero{
+    position: relative;
+    padding: 120px 0 90px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(176,141,87,0.25);
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 0%, rgba(176,141,87,0.08), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy));
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items:center;
+  }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+ 
+  .hero .eyebrow{ margin-bottom: 18px; }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height: 0.98;
+    font-weight: 700;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--brass-bright);
+  }
+  .hero .dek{
+    margin-top: 22px;
+    font-size: 1.08rem;
+    color: var(--cream-dim);
+    max-width: 46ch;
+  }
+  .hero .stat-strip{
+    margin-top: 34px;
+    display:flex; gap: 34px; flex-wrap: wrap;
+  }
+  .hero .stat-strip div{ font-family:'IBM Plex Mono', monospace; }
+  .hero .stat-strip .n{
+    font-size: 1.4rem; color: var(--brass-bright); display:block;
+  }
+  .hero .stat-strip .l{
+    font-size: 0.68rem; text-transform:uppercase; letter-spacing:0.1em; color: var(--grey-light);
+  }
+ 
+  /* Turret diagram — signature element */
+  .turret-diagram{
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(176,141,87,0.3);
+    padding: 28px 22px 22px;
+  }
+  .turret-diagram .cap{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.68rem;
+    color: var(--grey-light); text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom: 16px; display:block;
+  }
+  .ship-silhouette{ width:100%; height:auto; display:block; }
+  .turret-labels{
+    display:flex; justify-content: space-between;
+    margin-top: 10px; font-family:'IBM Plex Mono', monospace;
+    font-size: 0.65rem; color: var(--brass-bright); letter-spacing: 0.05em;
+  }
+ 
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 88px 0; border-bottom: 1px solid rgba(176,141,87,0.15); }
+  section .eyebrow{ margin-bottom: 10px; display:block; }
+  section h2{
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    max-width: 20ch;
+    margin-bottom: 34px;
+  }
+  .lede{
+    font-size: 1.05rem; color: var(--cream-dim); max-width: 62ch; margin-bottom: 40px;
+  }
+ 
+  /* ---------- TREATY SECTION ---------- */
+  .treaty-cols{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 44px;
+  }
+  @media (max-width: 760px){ .treaty-cols{ grid-template-columns: 1fr; } }
+  .treaty-cols p{ color: var(--cream-dim); }
+  .constraint-card{
+    border-left: 2px solid var(--brass);
+    padding: 4px 0 4px 20px;
+    margin-bottom: 22px;
+  }
+  .constraint-card .k{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.72rem;
+    color: var(--brass-bright); text-transform:uppercase; letter-spacing:0.08em;
+    display:block; margin-bottom: 6px;
+  }
+ 
+  /* ---------- BATTLE SECTION (climax, darker/redder) ---------- */
+  .battle{
+    background: linear-gradient(180deg, var(--navy), #150c0c 60%, var(--navy));
+  }
+  .battle .eyebrow{ color: #E4796B; }
+  .battle-log{
+    border: 1px solid rgba(166,58,46,0.4);
+    background: rgba(166,58,46,0.06);
+  }
+  .log-entry{
+    display:grid; grid-template-columns: 100px 1fr;
+    gap: 18px;
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(166,58,46,0.25);
+  }
+  .log-entry:last-child{ border-bottom: none; }
+  .log-entry .time{
+    font-family:'IBM Plex Mono', monospace; color: #E4796B; font-size: 0.85rem; padding-top: 2px;
+  }
+  .log-entry p{ color: var(--cream-dim); font-size: 0.98rem; }
+  .log-entry strong{ color: var(--cream); }
+ 
+  /* ---------- D-DAY / LEGACY GRID ---------- */
+  .card-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  @media (max-width: 860px){ .card-grid{ grid-template-columns: 1fr; } }
+  .card{
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(176,141,87,0.25);
+    padding: 26px 22px;
+  }
+  .card h3{
+    font-size: 1.05rem; margin-bottom: 10px; color: var(--brass-bright);
+  }
+  .card p{ color: var(--cream-dim); font-size: 0.95rem; }
+ 
+  /* ---------- SPECS TABLE ---------- */
+  .specs{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 0 60px;
+  }
+  @media (max-width: 760px){ .specs{ grid-template-columns: 1fr; } }
+  .spec-row{
+    display:flex; justify-content: space-between; align-items:baseline;
+    padding: 14px 0; border-bottom: 1px solid rgba(176,141,87,0.2);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem;
+  }
+  .spec-row .label{ color: var(--grey-light); }
+  .spec-row .val{ color: var(--cream); text-align:right; }
+ 
+  /* ---------- FATE / FOOTER ---------- */
+  footer{
+    padding: 70px 0 40px;
+    text-align:center;
+  }
+  footer .quote{
+    font-family:'Source Serif 4', serif; font-style: italic;
+    font-size: 1.2rem; color: var(--cream-dim); max-width: 50ch; margin: 0 auto 30px;
+  }
+  footer .fine{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--grey);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+ 
+  .reveal{
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior: auto; }
+  }
+ 
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--brass-bright);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div class="wrap">
+    <div class="brand">HMS <span>RODNEY</span></div>
+    <ul>
+      <li><a href="#treaty">Design</a></li>
+      <li><a href="#battle">Bismarck</a></li>
+      <li><a href="#dday">D-Day &amp; After</a></li>
+      <li><a href="#specs">Specifications</a></li>
+    </ul>
+  </div>
+</nav>
+ 
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Nelson-Class Battleship · 1927–1948</span>
+      <h1>She was built<br>to break the<br><em>rules of the sea.</em></h1>
+      <p class="dek">HMS Rodney was designed under a treaty that told naval architects how much their ships were allowed to weigh — and she looked like it. Eighteen years later, that strange silhouette helped her corner and destroy the most feared battleship in the world.</p>
+      <div class="stat-strip">
+        <div><span class="n">33,900t</span><span class="l">Standard Displacement</span></div>
+        <div><span class="n">9 × 16"</span><span class="l">Main Armament</span></div>
+        <div><span class="n">1941</span><span class="l">Sank the Bismarck</span></div>
+      </div>
+    </div>
+    <div class="turret-diagram">
+      <span class="cap">Deck Plan — Forward Battery</span>
+      <svg class="ship-silhouette" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20,120 L40,90 L360,90 L380,120 L360,140 L40,140 Z" fill="none" stroke="#7C8791" stroke-width="1.5"/>
+        <rect x="230" y="55" width="60" height="35" fill="none" stroke="#B08D57" stroke-width="1.5"/>
+        <rect x="255" y="30" width="14" height="28" fill="none" stroke="#B08D57" stroke-width="1.2"/>
+        <circle cx="75" cy="112" r="15" fill="none" stroke="#D4AF6A" stroke-width="1.8"/>
+        <circle cx="120" cy="112" r="15" fill="none" stroke="#D4AF6A" stroke-width="1.8"/>
+        <circle cx="165" cy="112" r="17" fill="none" stroke="#D4AF6A" stroke-width="1.8"/>
+        <line x1="75" y1="112" x2="55" y2="105" stroke="#D4AF6A" stroke-width="2"/>
+        <line x1="120" y1="112" x2="100" y2="103" stroke="#D4AF6A" stroke-width="2"/>
+        <line x1="165" y1="112" x2="143" y2="100" stroke="#D4AF6A" stroke-width="2"/>
+      </svg>
+      <div class="turret-labels">
+        <span>A TURRET</span><span>B TURRET</span><span>X TURRET</span><span class="mono" style="color:#7C8791;">BRIDGE →</span>
+      </div>
+    </div>
+  </div>
+</header>
+ 
+<section id="treaty">
+  <div class="wrap">
+    <span class="eyebrow">01 — Constraint as Design</span>
+    <h2>The treaty that shaped her</h2>
+    <p class="lede">The 1922 Washington Naval Treaty capped how large a battleship could be. Every navy that signed it had to solve the same puzzle: maximum firepower and armor inside a fixed weight limit. Britain's answer was Rodney.</p>
+    <div class="treaty-cols">
+      <div>
+        <div class="constraint-card">
+          <span class="k">The Problem</span>
+          <p>Traditional layouts spread turrets fore and aft, which meant armoring a long stretch of hull. Every extra foot of armored citadel ate into the weight budget.</p>
+        </div>
+        <div class="constraint-card">
+          <span class="k">The Solution</span>
+          <p>Rodney's naval architects moved all three main turrets forward of the bridge, in a stepped arrangement — A and B turrets low, X turret raised behind them. That let the armored citadel shrink dramatically.</p>
+        </div>
+      </div>
+      <div>
+        <div class="constraint-card">
+          <span class="k">The Trade-off</span>
+          <p>The layout gave Rodney a top-heavy, almost ungainly profile that sailors nicknamed her and her sister ship "the boiler and the tin box." She could not fire her rear turret aft at all — there wasn't one.</p>
+        </div>
+        <div class="constraint-card">
+          <span class="k">The Payoff</span>
+          <p>Within her displacement limit, Rodney carried nine 16-inch guns — heavier primary armament than almost any battleship afloat at the time she was commissioned in 1927.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="battle" class="battle">
+  <div class="wrap">
+    <span class="eyebrow">02 — 27 May 1941</span>
+    <h2>The last hours of the Bismarck</h2>
+    <p class="lede">Three days after crippling the German battleship's rudder, the Royal Navy closed in. Rodney's unusual forward-heavy battery — built for exactly this kind of head-on gunnery duel — came into its own.</p>
+    <div class="battle-log">
+      <div class="log-entry">
+        <span class="time">08:47</span>
+        <p><strong>Rodney opens fire</strong> at a range of roughly 21,000 yards, alongside HMS King George V, on a Bismarck already unable to steer.</p>
+      </div>
+      <div class="log-entry">
+        <span class="time">~09:02</span>
+        <p><strong>First hits registered.</strong> Rodney closed to point-blank range for a battleship engagement, at one point under 3,000 yards, an almost unheard-of distance for ships this size.</p>
+      </div>
+      <div class="log-entry">
+        <span class="time">10:15</span>
+        <p><strong>Bismarck silenced.</strong> With her superstructure wrecked and unable to return fire, she was finished off by torpedoes and scuttling charges, and sank shortly after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="dday">
+  <div class="wrap">
+    <span class="eyebrow">03 — 1944–1948</span>
+    <h2>Second act, and the end</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Normandy, June 1944</h3>
+        <p>Rodney provided sustained shore bombardment in support of the D-Day landings, using her heavy guns against inland targets rather than other ships.</p>
+      </div>
+      <div class="card">
+        <h3>A hard-worked hull</h3>
+        <p>Years of continuous service and battle damage left her mechanically exhausted. By the war's end she was in poor material condition, propping up an aging design.</p>
+      </div>
+      <div class="card">
+        <h3>Scrapped, 1948</h3>
+        <p>Rather than modernize an already dated hull, the Admiralty sent Rodney for scrapping — a quiet close for the ship that helped end the Bismarck's career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="specs">
+  <div class="wrap">
+    <span class="eyebrow">04 — Specifications</span>
+    <h2>The ship, in numbers</h2>
+    <div class="specs">
+      <div>
+        <div class="spec-row"><span class="label">Class</span><span class="val">Nelson-class battleship</span></div>
+        <div class="spec-row"><span class="label">Laid down</span><span class="val">1922</span></div>
+        <div class="spec-row"><span class="label">Commissioned</span><span class="val">1927</span></div>
+        <div class="spec-row"><span class="label">Displacement</span><span class="val">33,900 long tons (standard)</span></div>
+        <div class="spec-row"><span class="label">Length</span><span class="val">710 ft (216.5 m)</span></div>
+      </div>
+      <div>
+        <div class="spec-row"><span class="label">Main armament</span><span class="val">9 × 16 in (406 mm) guns</span></div>
+        <div class="spec-row"><span class="label">Secondary armament</span><span class="val">12 × 6 in (152 mm) guns</span></div>
+        <div class="spec-row"><span class="label">Top speed</span><span class="val">~23 knots</span></div>
+        <div class="spec-row"><span class="label">Complement</span><span class="val">~1,300 officers and crew</span></div>
+        <div class="spec-row"><span class="label">Fate</span><span class="val">Sold for scrap, 1948</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <p class="quote">"A slab-sided, ungainly-looking ship — and one of the most effective the Royal Navy ever put to sea."</p>
+  <p class="fine">HMS Rodney · Nelson-Class Battleship · 1927–1948</p>
+</footer>
+ 
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section, header').forEach(el=>{
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+ 
+</body>
+</html>
